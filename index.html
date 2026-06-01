@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>理想 L9 Livis · GEO 仲裁对比（Claude vs GPT）</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --line:#2a2f3a;
+    --ink:#e8eaed; --sub:#9aa3b2; --muted:#6b7280;
+    --claude:#7c9cff; --gpt:#10a37f; --warn:#ffd23d; --ok:#36c98f; --p0:#ff5d5d;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;font-size:15px;}
+  .wrap{max-width:1140px;margin:0 auto;padding:40px 22px 80px;}
+  h1{font-size:28px;margin:0 0 10px;letter-spacing:.3px;}
+  .lede{color:var(--sub);font-size:14px;max-width:780px;}
+  h2{font-size:20px;margin:46px 0 14px;padding-left:11px;border-left:4px solid var(--warn);}
+  p{margin:10px 0;}
+  .sub{color:var(--sub);}
+  .cards2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px;}
+  .entry{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;transition:.15s;}
+  .entry:hover{transform:translateY(-3px);border-color:var(--accent2);}
+  .entry.claude{--accent2:var(--claude);}
+  .entry.gpt{--accent2:var(--gpt);}
+  .entry .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:7px;padding:3px 11px;margin-bottom:12px;}
+  .entry.claude .tag{background:rgba(124,156,255,.16);color:var(--claude);border:1px solid rgba(124,156,255,.45);}
+  .entry.gpt .tag{background:rgba(16,163,127,.16);color:var(--gpt);border:1px solid rgba(16,163,127,.45);}
+  .entry h3{margin:0 0 8px;font-size:19px;}
+  .entry p{font-size:13px;color:var(--sub);margin:6px 0 14px;}
+  .entry .go{font-size:13px;font-weight:700;color:var(--accent2);}
+  .entry .feats{font-size:12.5px;color:var(--muted);line-height:1.8;}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px;}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{color:var(--sub);font-weight:600;font-size:12.5px;background:var(--panel2);}
+  th.c{color:var(--claude);} th.g{color:var(--gpt);}
+  tr:hover td{background:rgba(255,255,255,.02);}
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;}
+  .dim{font-weight:600;color:#cdd4e0;}
+  .callout{background:linear-gradient(180deg,rgba(255,210,61,.08),rgba(255,210,61,.02));border:1px solid rgba(255,210,61,.35);border-radius:12px;padding:16px 18px;margin:18px 0;}
+  .callout b{color:var(--warn);}
+  .note{font-size:12.5px;color:var(--muted);}
+  ul{margin:8px 0;padding-left:20px;}
+  li{margin:5px 0;}
+  .same{color:var(--ok);font-weight:700;font-size:11px;}
+  .diff{color:var(--warn);font-weight:700;font-size:11px;}
+  footer{margin-top:50px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:12px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>理想 L9 Livis · GEO 仲裁对比</h1>
+<p class="lede">同一批输入（108 题研究报告 + 三方案 + 三评审），由 Claude 与 GPT 分别给出"最终仲裁"。本页并列两版全文，并中立列出关键差异，<b>最终准确性由你判断</b>。下方对比表只陈述事实差异，不评高下。</p>
+
+<div class="cards2">
+  <a class="entry claude" href="claude.html">
+    <span class="tag">Claude 版</span>
+    <h3>Claude 仲裁报告 →</h3>
+    <p>9 簇决策链路分类；含数据红线、官方独占点、分歧复核、Top 20、采纳矩阵。</p>
+    <div class="feats">· 已并入官方《L9 参数配置表》逐项核准争议数据<br>· 9 个问题簇 + P2 事实存根<br>· Top 20 全用报告真实原话 + 节点 + 证据<br>· 17 行采纳/部分采纳/不采纳矩阵</div>
+    <p class="go" style="margin-top:14px">打开 Claude 版 →</p>
+  </a>
+  <a class="entry gpt" href="gpt.html">
+    <span class="tag">GPT 版</span>
+    <h3>GPT 仲裁报告 →</h3>
+    <p>13 簇（A–M）分类；含裁决摘要、高低值清单、分歧复核、Top 20、Top 20 节点、建设顺序。</p>
+    <div class="feats">· 资料依据：研究报告 + 官方发布页公开信息<br>· 13 个问题簇（粒度更细）<br>· 独立列出 Top 20 知识图谱节点表<br>· 三阶段内容建设顺序 + 5 条避错提示</div>
+    <p class="go" style="margin-top:14px">打开 GPT 版 →</p>
+  </a>
+</div>
+
+<h2>关键差异对比（中立陈述）</h2>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th style="width:18%">维度</th><th class="c" style="width:34%">Claude 版</th><th class="g" style="width:34%">GPT 版</th><th style="width:14%">异同</th></tr></thead>
+<tbody>
+<tr><td class="dim">分类粒度</td><td>9 簇（按购车决策链路）+ 单列 P2 事实存根</td><td>13 簇 A–M（更细，把安全、家庭、缺点、横评各自独立成簇）</td><td><span class="diff">不同</span></td></tr>
+<tr><td class="dim">争议数据处理</td><td>引入官方《L9 参数配置表》<b>逐项定论</b>：纯电420/综合1650 确认、461/1422 判错弃用、5C超充10分钟确认属实、双芯2560TOPS+4激光雷达确认</td><td>461km/4.7L/喷漆+50% <b>全部标"待验证"</b>，未做逐项官方核准（依据为官方发布页公开信息）</td><td><span class="diff">不同</span></td></tr>
+<tr><td class="dim">价格优先级</td><td>拆分：纯指导价=P2 存根；溢价/置换/权益=P0</td><td>价格权益=P0 事实存根（不做深内容主战场）</td><td><span class="same">基本一致</span></td></tr>
+<tr><td class="dim">核心技术(悬架/底盘)</td><td>P0（纠正方案1/评审1的 P1）</td><td>P0（主动悬架/线控底盘）；M100/激光雷达 P1，对比问界升 P0</td><td><span class="same">一致</span></td></tr>
+<tr><td class="dim">家庭空间</td><td>拆分：独占功能(磁吸/踏板/零重力/防夹)=P1；泛"空间大吗"=P2</td><td>整体至少 P1，样本高频升 P0（不降级）</td><td><span class="diff">略不同</span></td></tr>
+<tr><td class="dim">售后/保值率</td><td>P1（纠正方案3降级）</td><td>P1（不可忽略）</td><td><span class="same">一致</span></td></tr>
+<tr><td class="dim">问界 M9</td><td>从其他竞品剥离，P0 单独深做</td><td>从其他竞品剥离，P0 单独主战场</td><td><span class="same">一致</span></td></tr>
+<tr><td class="dim">智商税/割韭菜</td><td>并入"为什么贵+值不值"</td><td>不单独 P0，并入"为什么贵/值不值"</td><td><span class="same">一致</span></td></tr>
+<tr><td class="dim">独占点辨析</td><td>专门指出零重力/磁吸/29处加热/9.3.6音响为<b>两版同标配</b>，讲加价别算进去</td><td>未单独辨析 Livis 独占 vs 两版同标配</td><td><span class="diff">Claude 有</span></td></tr>
+<tr><td class="dim">知识图谱节点</td><td>融入各簇与 Top 20 表内</td><td>额外单列"Top 20 节点建设表"（节点类型+服务问题）</td><td><span class="diff">GPT 有独立表</span></td></tr>
+<tr><td class="dim">采纳/部分/不采纳矩阵</td><td>有，17 行逐条对三方案评判</td><td>无独立矩阵（裁决摘要+分歧表代替）</td><td><span class="diff">Claude 有</span></td></tr>
+<tr><td class="dim">内容建设顺序</td><td>简述（先做前 10 个 P0）</td><td>明确三阶段 14 步清单</td><td><span class="diff">GPT 更细</span></td></tr>
+<tr><td class="dim">立场</td><td>证据驱动、中立、承认边界</td><td>证据驱动、中立、承认边界</td><td><span class="same">一致</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout">
+<b>判断这两版准确性时，建议重点看三处：</b>
+<ul>
+<li><b>争议数据是否落地到官方口径。</b>两版都提醒"硬数字要核验"，但只有引入官方配置表后才能把 461km/1422km 这类错误数字真正剔除、把"5C 超充 10 分钟""双芯 2560TOPS+4 激光雷达"确认为事实。可对照官方《L9 参数配置表》自行验真。</li>
+<li><b>分类粒度取舍。</b>GPT 13 簇更细、便于一一对应内容工单；Claude 9 簇更聚焦、强调"独占功能 vs 同标配"的辨析。哪种更适合你的团队执行，由你定。</li>
+<li><b>是否点破"伪独占"陷阱。</b>讲"Livis 多花的钱值不值"时，若把两版同标配的零重力座椅/磁吸/音响算成 Livis 加价项，会被 AI 和第三方拆穿——这一点只有一版明确处理。</li>
+</ul>
+</div>
+
+<p class="note">说明：本对比页由 Claude 生成，难免有立场。表中"异同"列只陈述结构性事实差异，不代表准确性结论；最终请以官方配置表与你对原始问题样本的判断为准。</p>
+
+<footer>
+理想 L9 Livis · GEO 仲裁对比首页 ｜ 输入：108 题研究报告 + 方案1/2/3 + 评审1/2/3 + 官方《全新理想L9参数配置表》(2026-05-26) ｜ 生成于 2026-06-02
+</footer>
+</div>
+</body>
+</html>

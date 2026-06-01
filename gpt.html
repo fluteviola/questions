@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>理想 L9 Livis · GEO 问题最终仲裁（GPT 版）</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --line:#2a2f3a;
+    --ink:#e8eaed; --sub:#9aa3b2; --muted:#6b7280;
+    --p0:#ff5d5d; --p1:#ffb13d; --p2:#5aa9ff; --ok:#36c98f; --warn:#ffd23d;
+    --accent:#10a37f;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;font-size:15px;}
+  .wrap{max-width:1180px;margin:0 auto;padding:36px 22px 80px;}
+  header.top{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:30px;}
+  .badge{display:inline-block;font-size:12px;font-weight:700;background:rgba(16,163,127,.16);color:var(--accent);border:1px solid rgba(16,163,127,.45);border-radius:7px;padding:3px 10px;margin-bottom:10px;}
+  h1{font-size:27px;margin:0 0 8px;letter-spacing:.3px;}
+  .lede{color:var(--sub);font-size:14px;max-width:840px;}
+  h2{font-size:20px;margin:42px 0 14px;padding-left:11px;border-left:4px solid var(--accent);}
+  h3{font-size:16px;margin:26px 0 10px;color:#cdd4e0;}
+  p{margin:10px 0;}
+  .sub{color:var(--sub);}
+  ol,ul{margin:8px 0;padding-left:22px;}
+  li{margin:5px 0;}
+  table{width:100%;border-collapse:collapse;margin:12px 0 6px;font-size:13.5px;}
+  th,td{text-align:left;padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{color:var(--sub);font-weight:600;font-size:12.5px;background:var(--panel2);}
+  tr:hover td{background:rgba(16,163,127,.05);}
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;}
+  .node{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:2px 10px;margin:2px 3px;font-size:12px;color:#c4cbd8;}
+  .pill{font-size:11px;padding:2px 7px;border-radius:6px;font-weight:700;white-space:nowrap;}
+  .P0{background:rgba(255,93,93,.16);color:var(--p0);border:1px solid rgba(255,93,93,.4);}
+  .P1{background:rgba(255,177,61,.14);color:var(--p1);border:1px solid rgba(255,177,61,.4);}
+  .P2{background:rgba(90,169,255,.14);color:var(--p2);border:1px solid rgba(90,169,255,.4);}
+  .callout{background:linear-gradient(180deg,rgba(255,210,61,.08),rgba(255,210,61,.02));border:1px solid rgba(255,210,61,.35);border-radius:12px;padding:16px 18px;margin:18px 0;}
+  .callout b{color:var(--warn);}
+  .small{font-size:12.5px;color:var(--muted);}
+  .toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;}
+  .toc a{font-size:12.5px;color:var(--sub);text-decoration:none;border:1px solid var(--line);padding:5px 11px;border-radius:8px;background:var(--panel);}
+  .toc a:hover{color:var(--ink);border-color:var(--accent);}
+  .q{color:#dfe4ee;}
+  .num{color:var(--accent);font-weight:700;}
+  .navback{display:inline-block;margin-bottom:14px;font-size:13px;color:var(--accent);text-decoration:none;}
+  footer{margin-top:50px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:12px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="navback" href="index.html">← 返回对比首页</a>
+<header class="top">
+  <span class="badge">GPT 版仲裁 · 原文还原</span>
+  <h1>理想 L9 Livis · GEO 问题最终仲裁（GPT 版）</h1>
+  <p class="lede">本页为 GPT 给出仲裁内容的网页化还原，未做增删改，仅用于与 Claude 版并列对比。仲裁口径：不对三模型观点平均，以"用户问题研究报告 + 购车决策影响 + GEO 实际价值"为准。</p>
+  <div class="toc">
+    <a href="#summary">裁决摘要</a>
+    <a href="#framework">分类体系(13簇)</a>
+    <a href="#highlow">高频低值/低频高值</a>
+    <a href="#disagree">分歧复核</a>
+    <a href="#top20">Top 20 问题</a>
+    <a href="#kgnodes">Top 20 节点</a>
+    <a href="#order">建设顺序</a>
+  </div>
+</header>
+
+<section id="summary">
+<h2>0. 最终裁决摘要</h2>
+<ol>
+<li><b>P0 不是"技术越硬越 P0"，也不是"高频就 P0"。</b>只有直接影响"买不买 / 买哪款 / 选不选竞品 / 是否下订"的问题才是 P0。</li>
+<li><b>Livis vs Ultra、Livis vs 问界 M9、值不值得买、为什么贵、主动悬架与线控底盘是否值得</b>，是第一批必须做的 GEO 主战场。</li>
+<li><b>价格权益是 P0 交易事实，但不是深内容主战场。</b>要做实时、准确、结构化存根，而不是写长篇软文。</li>
+<li><b>家庭空间与舒适不是低价值。</b>理想 L9 购买动机强绑定家庭，不能因 Livis 技术升级就把家庭场景降级。</li>
+<li><b>技术问题要场景化。</b>"800V 主动悬架、EMB、M100、4 激光雷达"不能只写参数，要回答有没有感知、安不安全、贵不贵、坏了怎么办、和问界/蔚来比有没有差异。</li>
+<li><b>所有硬数字必须核验。</b>报告中 461km、4.7L/100km、喷漆费用增加 50% 等，不能直接作为官方事实进入 GEO 内容，必须标明来源、车型、工况。</li>
+</ol>
+</section>
+
+<section id="framework">
+<h2>1. 最终用户问题分类体系（13 簇 A–M）</h2>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th style="width:15%">一级问题簇</th><th style="width:9%">优先级</th><th style="width:24%">代表性原始问题</th><th style="width:13%">用户意图</th><th style="width:23%">应连接知识图谱节点</th><th style="width:16%">需补充证据</th></tr></thead>
+<tbody>
+<tr><td><b>A. 总购买决策与人群适配</b></td><td><span class="pill P0">P0</span></td><td class="q">"值得买吗？""适合哪些人买？""哪些人不适合？"</td><td>最终判断买不买</td><td><span class="node">车型版本</span><span class="node">用户画像</span><span class="node">家庭结构</span><span class="node">预算</span><span class="node">竞品集合</span><span class="node">缺点边界</span></td><td>原始频次、试驾/留资转化、车主口碑、媒体长测、AI baseline</td></tr>
+<tr><td><b>B. Livis vs Ultra/老款·溢价合理性</b></td><td><span class="pill P0">P0</span></td><td class="q">"怎么选？""多花5万值不值？""贵在哪？"</td><td>选高配还是低配</td><td><span class="node">Livis</span><span class="node">Ultra</span><span class="node">官方价格</span><span class="node">800V主动悬架</span><span class="node">EMB</span><span class="node">双马赫</span><span class="node">专属套件</span></td><td>官方配置表、价格权益、版本差异表、试驾</td></tr>
+<tr><td><b>C. 价格权益与购买时机</b></td><td><span class="pill P0">P0 存根</span></td><td class="q">"多少钱？""现在买有权益吗？""何时买最划算？"</td><td>下订前核价</td><td><span class="node">指导价</span><span class="node">限时权益</span><span class="node">复购权益</span><span class="node">置换补贴</span><span class="node">交付时间</span></td><td>官方实时价格、权益截止日、门店政策</td></tr>
+<tr><td><b>D. 竞品拦截·vs 问界 M9</b></td><td><span class="pill P0">P0</span></td><td class="q">"和问界M9怎么选？""家庭用哪个更值？""智驾谁更强？"</td><td>品牌选择</td><td><span class="node">问界M9</span><span class="node">智驾</span><span class="node">底盘</span><span class="node">空间</span><span class="node">安全</span><span class="node">补能</span><span class="node">保值率</span></td><td>双方配置、横评、实测、搜索共现、销售异议</td></tr>
+<tr><td><b>E. 核心技术溢价·主动悬架/线控底盘</b></td><td><span class="pill P0">P0</span></td><td class="q">"是不是噱头？""800V有感知吗？""线控底盘安全吗？"</td><td>技术是否值得加钱</td><td><span class="node">800V主动悬架</span><span class="node">液压泵</span><span class="node">CDC</span><span class="node">线控转向</span><span class="node">EMB</span><span class="node">安全冗余</span></td><td>技术白皮书、麋鹿/制动/过弯测试、冗余说明</td></tr>
+<tr><td><b>F. 智驾硬件与真实 NOA 体验</b></td><td><span class="pill P1">P1（对比问界升P0）</span></td><td class="q">"M100是不是堆料？""4激光雷达有用吗？""比问界强吗？"</td><td>技术信任+竞品对比</td><td><span class="node">马赫M100</span><span class="node">2560TOPS</span><span class="node">4激光雷达</span><span class="node">VLA</span><span class="node">3D ViT</span><span class="node">问界ADS</span></td><td>官方参数、智驾测试、场景案例、接管边界</td></tr>
+<tr><td><b>G. 续航·馈电油耗·补能</b></td><td><span class="pill P1">P1（高频可升P0）</span></td><td class="q">"纯电能跑多少？""馈电油耗高吗？""5C超充快吗？"</td><td>用车可行性</td><td><span class="node">72.7kWh</span><span class="node">CLTC纯电</span><span class="node">WLTC油耗</span><span class="node">5C超充</span><span class="node">增程器</span><span class="node">超充网络</span></td><td>官方参数、第三方实测、冬夏/高速/满载工况</td></tr>
+<tr><td><b>H. 家庭六座空间·舒适·安全场景</b></td><td><span class="pill P1">P1（高频升P0）</span></td><td class="q">"第三排坐成年人吗？""二胎三胎适合吗？""会晕车吗？"</td><td>家庭场景验证</td><td><span class="node">车身尺寸</span><span class="node">六座布局</span><span class="node">四零重力座椅</span><span class="node">第三排</span><span class="node">后备厢</span><span class="node">儿童座椅</span></td><td>实测尺寸、儿童座椅安装、长途口碑、家庭访谈</td></tr>
+<tr><td><b>I. 安全与儿童/老人风险</b></td><td><span class="pill P1">P1</span></td><td class="q">"电动门会夹孩子吗？""零重力躺着安全吗？""泊车盲区安全吗？"</td><td>家庭安全信任</td><td><span class="node">电容防夹</span><span class="node">侧气帘</span><span class="node">ABTS</span><span class="node">UWB近场</span><span class="node">AEB/AES</span></td><td>安全说明、碰撞测试、防夹测试、泊车测试、认证</td></tr>
+<tr><td><b>J. 长期成本·保值率·售后</b></td><td><span class="pill P1">P1</span></td><td class="q">"养车贵吗？""保险/轮胎/雷达维修贵吗？""保值率怎么样？"</td><td>临门一脚异议</td><td><span class="node">保养周期</span><span class="node">质保</span><span class="node">保险</span><span class="node">轮胎</span><span class="node">激光雷达</span><span class="node">二手残值</span></td><td>保养政策、售后价目、保险报价、二手成交、保值率报告</td></tr>
+<tr><td><b>K. 缺点·质量问题·负向异议</b></td><td><span class="pill P1">P1</span></td><td class="q">"有哪些缺点？""会后悔吗？""是不是智商税/割韭菜？"</td><td>风险排除</td><td><span class="node">缺点列表</span><span class="node">不适合人群</span><span class="node">投诉问题</span><span class="node">老/新款区分</span><span class="node">车主口碑</span></td><td>车质网样本、车主口碑、媒体评测、官方改进、AI baseline</td></tr>
+<tr><td><b>L. 其他竞品横评与替代品</b></td><td><span class="pill P1">P1/P2</span></td><td class="q">"和蔚来ES8/ES9、极氪9X、腾势N9、MPV怎么选？"</td><td>扩展竞品拦截</td><td><span class="node">蔚来ES8/ES9</span><span class="node">腾势N9</span><span class="node">极氪9X</span><span class="node">问界M8</span><span class="node">MPV</span></td><td>竞品参数、横评、人群差异、销售共现</td></tr>
+<tr><td><b>M. 配置/选装/颜色/提车/流量长尾</b></td><td><span class="pill P2">P2</span></td><td class="q">"双色车身值不值？""选装怎么选？""多久提车？""流量怎么收费？"</td><td>下订细节</td><td><span class="node">双色车身</span><span class="node">轮毂</span><span class="node">踏板</span><span class="node">拖车钩</span><span class="node">提车周期</span><span class="node">流量政策</span></td><td>官方选装价、售后报价、交付周期、客服FAQ</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="highlow">
+<h2>2 / 3. 高频低决策值 vs 低频高决策值</h2>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th style="width:50%">高频但低决策价值（合并/FAQ）</th><th style="width:50%">低频但高决策价值（提前布权威答案）</th></tr></thead>
+<tbody>
+<tr><td>"买50万理想是不是智商税？" → 合并进"为什么贵/值不值/不适合谁"</td><td>"线控转向取消机械连接，失效怎么办？"</td></tr>
+<tr><td>"大彩电大沙发好不好？" → 合并进家庭舒适/座舱</td><td>"EMB 线控制动坏了怎么办？还能刹住吗？"</td></tr>
+<tr><td>"增程和纯电谁更落后？" → 合并进"增程是否适合我的场景"</td><td>"电动门会不会夹孩子？"</td></tr>
+<tr><td>"29 英寸屏会不会晃眼/挡视线？" → 座舱 FAQ</td><td>"二排零重力躺着碰撞安全吗？"</td></tr>
+<tr><td>"冰箱彩电音响是不是噱头？" → 绑家庭长途体验</td><td>"激光雷达/双色车身维修贵不贵，保险会涨吗？"</td></tr>
+<tr><td>"颜色哪个好看？" → P2 选装</td><td>"老款 L9 置换 Livis 会不会被背刺？"</td></tr>
+<tr><td>"三色星环灯有什么用？" → 外观/交互 FAQ</td><td>"家里没充电桩，买 Livis 合适吗？""老人长途坐第三排会晕车吗？"</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="disagree">
+<h2>4. 模型分歧与人工复核清单</h2>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th style="width:20%">分歧点</th><th style="width:24%">模型倾向</th><th style="width:28%">最终仲裁</th><th style="width:28%">人工复核要求</th></tr></thead>
+<tbody>
+<tr><td>价格/权益是否 P0</td><td>有模型 P0，有模型只是基础事实</td><td><b>P0 事实存根，不做深内容主战场</b></td><td>实时同步官方价格、权益、有效期</td></tr>
+<tr><td>技术问题是否全 P0</td><td>有模型过度技术化</td><td><b>主动悬架/线控底盘 P0；M100/激光雷达 P1，对比问界升 P0</b></td><td>原始样本频次 + AI baseline 判升降级</td></tr>
+<tr><td>家庭空间是否 P0</td><td>有模型降为 P2</td><td><b>至少 P1；样本高频升 P0</b></td><td>统计家庭/三排/后备厢/二胎三胎占比</td></tr>
+<tr><td>售后成本是否主战场</td><td>有模型认为受众窄</td><td><b>P1，不可忽略</b></td><td>补保养、保险、轮胎、维修、保值率真实数据</td></tr>
+<tr><td>智商税/割韭菜是否 P0</td><td>有模型容易上调</td><td><b>不单独 P0，合并进"为什么贵/值不值"</b></td><td>看平台原话频次，内容必须证据化</td></tr>
+<tr><td>续航461km/油耗4.7L 数字</td><td>报告/模型口径不一致</td><td><b>全部标待验证</b></td><td>拿原始实测链接、车型、温度、速度、SOC、路况</td></tr>
+<tr><td>双色车身维修+50%</td><td>有模型引用</td><td><b>不采纳，待验证</b></td><td>无官方售后报价前不能写成事实</td></tr>
+<tr><td>问界 M9 是否第一竞品</td><td>多模型认同，证据不足</td><td><b>业务按第一拦截对象处理，事实表述需验证</b></td><td>搜索共现、销售异议、AI 推荐结果、对比样本量</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small">注：GPT 此版将 461km/4.7L/喷漆+50% 全部标"待验证"，未引用官方配置表逐项定论（其资料依据为"理想官方发布页公开信息"）。</p>
+</section>
+
+<section id="top20">
+<h2>5. Top 20 最终有价值 GEO 问题优先级表</h2>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th style="width:6%">优先级</th><th style="width:15%">问题簇</th><th style="width:27%">代表问题</th><th style="width:16%">GEO 价值</th><th style="width:22%">应挂节点</th><th style="width:14%">所需证据</th></tr></thead>
+<tbody>
+<tr><td><span class="pill P0">P0</span></td><td>Livis vs Ultra</td><td class="q">和 Ultra 有什么区别？多花 5 万值不值？</td><td>极高：决定买哪款</td><td><span class="node">版本差异</span><span class="node">800V主动悬架</span><span class="node">EMB</span><span class="node">双马赫</span></td><td>官方配置表、价格、试驾</td></tr>
+<tr><td><span class="pill P0">P0</span></td><td>和问界 M9</td><td class="q">和问界 M9 哪个更值？</td><td>极高：核心竞品拦截</td><td><span class="node">问界M9</span><span class="node">家庭场景</span><span class="node">智驾</span><span class="node">保值率</span></td><td>竞品参数、横评、AI baseline</td></tr>
+<tr><td><span class="pill P0">P0</span></td><td>值得买吗/适合谁</td><td class="q">值得买吗？适合哪些人？</td><td>极高：AI 推荐入口</td><td><span class="node">用户画像</span><span class="node">预算</span><span class="node">家庭结构</span><span class="node">优缺点</span></td><td>原始样本、口碑、销售转化</td></tr>
+<tr><td><span class="pill P0">P0</span></td><td>为什么贵/割韭菜</td><td class="q">为什么卖这么贵？</td><td>极高：价格异议</td><td><span class="node">价格</span><span class="node">技术升级</span><span class="node">舒适升级</span><span class="node">权益</span></td><td>官方差异表、价值拆解</td></tr>
+<tr><td><span class="pill P0">P0</span></td><td>主动悬架是否有用</td><td class="q">800V 主动悬架真有感知吗？是不是噱头？</td><td>极高：核心溢价解释</td><td><span class="node">800V主动悬架</span><span class="node">液压泵</span><span class="node">CDC</span><span class="node">路况场景</span></td><td>官方技术、媒体实测、口碑</td></tr>
+<tr><td><span class="pill P0">P0/P1</span></td><td>线控底盘安全吗</td><td class="q">取消机械连接安全吗？坏了怎么办？</td><td>高：安全疑虑直接劝退</td><td><span class="node">线控转向</span><span class="node">后轮转向</span><span class="node">EMB</span><span class="node">冗余供电通信</span></td><td>安全资料、认证、第三方测试</td></tr>
+<tr><td><span class="pill P0">P0 存根</span></td><td>价格权益/时机</td><td class="q">多少钱？现在买有什么权益？</td><td>高：交易事实，AI 易过期</td><td><span class="node">官方售价</span><span class="node">权益</span><span class="node">复购</span><span class="node">置换</span></td><td>官网价格、权益截止、门店政策</td></tr>
+<tr><td><span class="pill P1">P1</span></td><td>续航油耗补能</td><td class="q">纯电能跑多少？馈电油耗？5C 超充快吗？</td><td>高：用车可行性</td><td><span class="node">72.7kWh</span><span class="node">CLTC 420km</span><span class="node">5C超充</span><span class="node">超充网络</span></td><td>官方参数、第三方实测</td></tr>
+<tr><td><span class="pill P1">P1</span></td><td>家庭三排/后备厢</td><td class="q">适合二胎三胎吗？第三排和后备厢够用吗？</td><td>高：家庭核心场景</td><td><span class="node">六座布局</span><span class="node">第三排</span><span class="node">后备厢</span><span class="node">儿童座椅</span></td><td>实测尺寸、家庭口碑</td></tr>
+<tr><td><span class="pill P1">P1</span></td><td>智驾与问界对比</td><td class="q">智驾比问界 M9 强吗？</td><td>高：华为智驾心智拦截</td><td><span class="node">M100</span><span class="node">4激光雷达</span><span class="node">VLA/NOA</span><span class="node">问界ADS</span></td><td>智驾横评、官方参数、接管测试</td></tr>
+<tr><td><span class="pill P1">P1</span></td><td>M100/雷达是否堆料</td><td class="q">双芯和 4 雷达是不是过度堆料？</td><td>中高：技术信任</td><td><span class="node">算力</span><span class="node">感知范围</span><span class="node">3D ViT</span><span class="node">安全边界</span></td><td>技术说明、场景案例、第三方测试</td></tr>
+<tr><td><span class="pill P1">P1</span></td><td>缺点/不适合人群</td><td class="q">有哪些缺点？哪些人不建议买？</td><td>高：AI 更信有边界答案</td><td><span class="node">缺点</span><span class="node">限制条件</span><span class="node">城市/长途</span><span class="node">停车空间</span></td><td>媒体评测、口碑、投诉样本</td></tr>
+<tr><td><span class="pill P1">P1</span></td><td>后期成本</td><td class="q">保养、保险、轮胎、激光雷达维修贵吗？</td><td>高：临门一脚异议</td><td><span class="node">保养周期</span><span class="node">保险</span><span class="node">轮胎</span><span class="node">雷达</span><span class="node">质保</span></td><td>官方售后、保险报价、维修案例</td></tr>
+<tr><td><span class="pill P1">P1</span></td><td>保值率/背刺</td><td class="q">会很快贬值吗？老款车主会被背刺吗？</td><td>高：高价车风险</td><td><span class="node">保值率</span><span class="node">二手成交价</span><span class="node">置换补贴</span><span class="node">换代节奏</span></td><td>保值率报告、二手成交、置换政策</td></tr>
+<tr><td><span class="pill P1">P1</span></td><td>增程路线争议</td><td class="q">增程是不是落后？高速馈电体验如何？</td><td>中高：路线信任</td><td><span class="node">第三代增程器</span><span class="node">油耗</span><span class="node">噪音</span><span class="node">长途模型</span></td><td>官方参数、长途实测、口碑</td></tr>
+<tr><td><span class="pill P1">P1/P2</span></td><td>对比蔚来/极氪/腾势/MPV</td><td class="q">和 ES8/ES9、极氪9X、腾势N9、MPV 怎么选？</td><td>中高：扩展拦截</td><td><span class="node">各竞品</span><span class="node">空间</span><span class="node">底盘</span><span class="node">换电/补能</span></td><td>竞品参数、横评、场景差异</td></tr>
+<tr><td><span class="pill P1">P1/P2</span></td><td>儿童/老人安全</td><td class="q">电动门会夹孩子吗？零重力躺着安全吗？</td><td>中高：低频高决策</td><td><span class="node">电容防夹</span><span class="node">侧气帘</span><span class="node">ABTS</span><span class="node">UWB</span><span class="node">AEB</span></td><td>安全测试、官方说明、场景视频</td></tr>
+<tr><td><span class="pill P2">P2</span></td><td>5C 超充细节</td><td class="q">10 分钟能充多少？服务区好充吗？</td><td>中：数据型长尾</td><td><span class="node">5C超充</span><span class="node">充电桩</span><span class="node">SOC</span><span class="node">线路覆盖</span></td><td>官方充电能力、第三方实测</td></tr>
+<tr><td><span class="pill P2">P2</span></td><td>双色车身/选装</td><td class="q">双色车身值不值？维修会贵吗？</td><td>中：选装售后长尾</td><td><span class="node">双色车身</span><span class="node">选装包</span><span class="node">喷漆</span><span class="node">保值</span></td><td>官方选装价、钣喷报价</td></tr>
+<tr><td><span class="pill P2">P2</span></td><td>提车/交付/流量</td><td class="q">多久能提车？流量怎么收费？</td><td>中低：事实问答</td><td><span class="node">交付周期</span><span class="node">流量政策</span><span class="node">客服FAQ</span></td><td>官方客服、门店交付</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="kgnodes">
+<h2>6. 建议优先建设的 Top 20 知识图谱节点</h2>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th style="width:8%">序</th><th style="width:30%">知识图谱节点</th><th style="width:22%">节点类型</th><th style="width:40%">服务的问题</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td>L9 Livis 车型版本</td><td>车型实体</td><td>所有问题根节点</td></tr>
+<tr><td class="num">2</td><td>L9 Ultra 车型版本</td><td>车型实体</td><td>Livis vs Ultra</td></tr>
+<tr><td class="num">3</td><td>官方售价与首销权益</td><td>价格/权益属性</td><td>价格、买时机、值不值</td></tr>
+<tr><td class="num">4</td><td>版本差异矩阵</td><td>关系节点</td><td>Livis vs Ultra、为什么贵</td></tr>
+<tr><td class="num">5</td><td>800V 主动悬架</td><td>技术实体</td><td>主动悬架是否有用</td></tr>
+<tr><td class="num">6</td><td>线控底盘总成</td><td>技术实体</td><td>线控安全、操控、灵活性</td></tr>
+<tr><td class="num">7</td><td>EMB 线控机械制动</td><td>安全/技术实体</td><td>安全冗余、制动能力</td></tr>
+<tr><td class="num">8</td><td>后轮转向/转弯半径</td><td>技术属性</td><td>大车好不好开、地库/停车</td></tr>
+<tr><td class="num">9</td><td>马赫 M100 芯片</td><td>智驾硬件实体</td><td>智驾、算力、堆料争议</td></tr>
+<tr><td class="num">10</td><td>4 激光雷达与感知系统</td><td>智驾感知实体</td><td>智驾安全、问界对比</td></tr>
+<tr><td class="num">11</td><td>马赫 VLA/NOA 能力</td><td>智驾软件实体</td><td>NOA 好不好用</td></tr>
+<tr><td class="num">12</td><td>72.7kWh 5C 电池</td><td>能源实体</td><td>纯电续航、补能</td></tr>
+<tr><td class="num">13</td><td>5C 超充能力与超充网络</td><td>补能实体</td><td>长途充电、服务区便利</td></tr>
+<tr><td class="num">14</td><td>第三代增程系统</td><td>动力实体</td><td>增程争议、馈电油耗、噪音</td></tr>
+<tr><td class="num">15</td><td>六座空间与座椅布局</td><td>空间实体</td><td>二胎三胎、第三排、老人孩子</td></tr>
+<tr><td class="num">16</td><td>四零重力座椅</td><td>舒适实体</td><td>长途舒适、座椅安全</td></tr>
+<tr><td class="num">17</td><td>家庭安全配置</td><td>安全实体</td><td>儿童防夹、零重力碰撞、AEB/AES</td></tr>
+<tr><td class="num">18</td><td>问界 M9 对比节点</td><td>竞品实体</td><td>竞品拦截</td></tr>
+<tr><td class="num">19</td><td>长期用车成本节点</td><td>成本实体</td><td>保养、保险、轮胎、维修</td></tr>
+<tr><td class="num">20</td><td>保值率/置换节点</td><td>二手交易实体</td><td>背刺、二手、换代风险</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="order">
+<h2>7. 内容建设顺序</h2>
+<h3>第一阶段：先抢 P0 主战场</h3>
+<ol>
+<li>Livis vs Ultra 怎么选？多花 5 万值不值？</li>
+<li>L9 Livis 和问界 M9 怎么选？</li>
+<li>L9 Livis 值得买吗？适合谁、不适合谁？</li>
+<li>L9 Livis 为什么贵？是不是割韭菜？</li>
+<li>800V 主动悬架和线控底盘是不是噱头？安全吗？</li>
+</ol>
+<h3>第二阶段：补 P1 异议处理</h3>
+<ol start="6">
+<li>续航、馈电油耗、5C 超充真实体验</li>
+<li>家庭六座、第三排、后备厢、老人孩子舒适性</li>
+<li>智驾硬件与问界智驾对比</li>
+<li>后期养车成本、维修、保值率</li>
+<li>缺点、不适合人群、买前注意事项</li>
+</ol>
+<h3>第三阶段：铺 P2 长尾事实存根</h3>
+<ol start="11">
+<li>颜色/选装/双色车身</li>
+<li>提车周期/流量/服务政策</li>
+<li>冰箱、屏幕、音响、座舱小功能</li>
+<li>其他竞品横评长尾</li>
+</ol>
+</section>
+
+<section>
+<h2>8. 需要特别防止的错误（GPT 版提示）</h2>
+<ul>
+<li>不要把"用户高频提问"直接等同于"P0"。</li>
+<li>不要把"硬件参数"直接写成"体验更好"。</li>
+<li>不要直接投喂未验证数字（461km、4.7L、喷漆+50% 须核验来源）。</li>
+<li>不要只写官方正向话术，GEO 更吃"证据驱动、中立表达、承认边界"。</li>
+<li>不要把问界 M9 和其他竞品混为一类。</li>
+</ul>
+</section>
+
+<footer>
+GPT 版仲裁网页化还原 ｜ 资料依据（GPT 自述）：108 题研究报告 + 三方案 + 三评审 + 理想官方发布页公开信息 ｜ 本页仅为还原，未做事实订正。
+</footer>
+</div>
+</body>
+</html>

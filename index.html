@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>理想 L9 Livis · GEO 仲裁对比（Claude vs GPT）</title>
+<title>理想 L9 Livis · GEO 常见问题的调研仲裁对比</title>
 <style>
   :root{
     --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --line:#2a2f3a;
@@ -52,7 +52,7 @@
 <body>
 <div class="wrap">
 
-<h1>理想 L9 Livis · GEO 仲裁对比</h1>
+<h1>理想 L9 Livis · GEO 常见问题的调研仲裁对比</h1>
 <p class="lede">同一批输入（108 题研究报告 + 三方案 + 三评审），由 Claude 与 GPT 分别给出"最终仲裁"。本页并列两版全文，并中立列出关键差异，<b>最终准确性由你判断</b>。下方对比表只陈述事实差异，不评高下。</p>
 
 <div class="cards2">
@@ -70,6 +70,37 @@
     <div class="feats">· 资料依据：研究报告 + 官方发布页公开信息<br>· 13 个问题簇（粒度更细）<br>· 独立列出 Top 20 知识图谱节点表<br>· 三阶段内容建设顺序 + 5 条避错提示</div>
     <p class="go" style="margin-top:14px">打开 GPT 版 →</p>
   </a>
+</div>
+
+<h2 style="border-left-color:var(--p0)">仲裁者结论（Claude 的逻辑推断）</h2>
+<div class="callout" style="background:linear-gradient(180deg,rgba(124,156,255,.10),rgba(124,156,255,.02));border-color:rgba(124,156,255,.4)">
+<p style="margin-top:0"><b style="color:var(--claude)">一句话结论：</b>按"用户真的会问 + 能提升 L9 Livis 在 6 个 AI 引擎的提及率/首推率"这个标准，<b>两版骨架约 80% 重合；在"选题与优先级"这件事上 Claude 版略更对，GPT 版是更好的执行手册。</b>但两版都漏了首推率杠杆最高的一类问题（见下）。<span class="note">（注：本判断由 Claude 给出，存在自我偏向，下面把推理链摊开，请自行验真。）</span></p>
+
+<p style="margin-bottom:4px"><b style="color:var(--claude)">推理链（关键前提）：</b></p>
+<p style="margin:4px 0">「提及率/首推率」只在 AI <b>需要做选择、给推荐</b>的问题里才会被撬动。纯事实问题（价格多少、参数几何）AI 直接联网报数，不存在"推不推荐你"的博弈，GEO 杠杆≈0。所以问题价值 = 用户真实提问量 × <b>该问题是否含推荐/对比/异议反转意图</b>（AI 在此会"点名某款车"）。用这把尺子量两版：</p>
+<ol style="margin-top:8px">
+<li><b>纯价格的处理 → Claude 更对。</b>GPT 把"价格权益"留在 P0；Claude 把纯指导价降到 P2 存根、只把"溢价合理性/置换/值不值"留在 P0。按上面的尺子，"多少钱"对首推率几乎零杠杆，Claude 的降级判断与你的目标更一致。</li>
+<li><b>家庭场景的拆分 → Claude 更对。</b>Claude 把"独占功能（磁吸/防夹门/电动踏板/零重力）"列 P1、泛"空间大吗"降 P2；前者能让 AI <b>具体点名 L9 Livis 的功能</b>（高提及杠杆），后者只是泛泛舒适。GPT 把家庭整簇都按 P1/可升 P0，颗粒度没区分杠杆高低。</li>
+<li><b>数据准确性 → Claude 更对（且对首推率是硬影响）。</b>喂错数字（461km/1422km）不只是"不严谨"——AI 会拿官方参数和其它来源交叉核对，一旦发现你的内容与官方冲突，会<b>降低你内容的可信权重</b>，直接拖累首推率。Claude 版已用官方《L9 参数配置表》逐项核准（420/1650、5C超充10分钟、双芯2560TOPS+4激光雷达），GPT 版把这些仍标"待验证"。</li>
+<li><b>"伪独占"陷阱 → 只有 Claude 点破。</b>讲"Livis 贵在哪/值不值"时，零重力座椅、磁吸点位、29处加热、9.3.6音响其实是<b>Ultra/Livis 两版同标配</b>。若把它们算成 Livis 加价项，AI 一交叉官方配置就会拆穿，反而扣分。这点直接关系到"为什么贵"这个 P0 的首推成败。</li>
+<li><b>覆盖与执行 → GPT 更强。</b>GPT 13 簇更细、单列了 Top20 知识图谱节点表、给了三阶段建设清单——作为落地工单更顺手，覆盖面（安全/缺点/横评独立成簇）也更全。</li>
+</ol>
+
+<p style="margin:14px 0 4px"><b style="color:var(--warn)">两版都漏掉的最高杠杆问题（我的补充）：</b></p>
+<p style="margin:4px 0">两版都聚焦"带 L9 Livis 字样"的品牌词。但<b>首推率真正的主战场是"无品牌的品类推荐词"</b>——用户问 <b>"50万左右六座SUV推荐哪款""家用增程大SUV怎么选""预算50万买什么车"</b> 时，AI 要从零开始点名车型，这才是决定"首推谁"的入口。这类词两版都没单列，建议补为最高优先级 P0。</p>
+
+<p style="margin:14px 0 4px"><b style="color:var(--claude)">所以你该优先做 GEO 的问题（按首推/提及杠杆排序）：</b></p>
+<div class="tbl-wrap" style="margin-top:8px">
+<table>
+<thead><tr><th style="width:8%">层级</th><th style="width:42%">问题</th><th style="width:50%">为什么对你的目标价值最高</th></tr></thead>
+<tbody>
+<tr><td><span class="diff">第一层<br>首推率核心</span></td><td class="q">① 50万/家用六座增程SUV 推荐哪款？（无品牌品类词）<br>② 理想L9 Livis vs 问界M9 怎么选？<br>③ 理想L9 Livis 值得买吗 / 适合谁？<br>④ L9 Livis vs Ultra，多花5万值不值？</td><td>都是 AI 必须"点名一款车并给排序"的推荐/对比题。把 L9 Livis 的结构化优势喂进去，直接决定它是否被首推、被点名。品类词①杠杆最大、两版都漏。</td></tr>
+<tr><td><span class="diff">第二层<br>异议反转<br>提及率</span></td><td class="q">⑤ L9 Livis 为什么这么贵 / 是不是智商税？<br>⑥ 800V主动悬架是不是噱头 / 线控底盘安全吗？<br>⑦ 增程是不是落后 / 智商税？<br>⑧ 续航虚标吗 / 馈电油耗高吗？（反转"油老虎"）<br>⑨ 智驾比问界强吗？</td><td>AI 现状容易引用第三方负面口径（贵、噱头、油耗高、不如华为）。这些题的价值在于<b>把对你不利的默认答案扭转过来</b>，提升正向提及。必须用官方+第三方实测背书，不能只发正向话术。</td></tr>
+<tr><td><span class="diff">第三层<br>信任补全</span></td><td class="q">⑩ 家庭独占功能（防夹门/磁吸/零重力/三排）<br>⑪ 养车成本/保值率/被背刺<br>⑫ vs 蔚来ES9/极氪9X/腾势N9 横评</td><td>影响临门一脚与扩展拦截，杠杆次于前两层，但能让 AI 在细分场景里更稳定地带到 L9 Livis。</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note" style="margin-top:10px">落地铁律（对 6 个引擎都适用）：① 标题用用户原话；② 首段一句话直接给结论/排序；③ 用官方核准数据 + 第三方实测，<b>绝不喂未核实数字</b>；④ 主动写缺点和"不适合人群"（AI 更信有边界的内容）；⑤ 每 2–4 周在豆包/DeepSeek/Kimi/文心/元宝/千问 上复测同一批问题，看提及率与首推位是否上移。</p>
 </div>
 
 <h2>关键差异对比（中立陈述）</h2>
